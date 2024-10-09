@@ -1,6 +1,6 @@
 ## 1. Microservices architecture
 
-1. **Question: Can you describe how you would perform threat modeling for a new microservices architecture? What steps would you take?**
+Can you describe how you would perform threat modeling for a new microservices architecture? What steps would you take?**
 
    **Context**: You should be familiar with the common threats associated with distributed systems.
 
@@ -12,7 +12,9 @@
    - **Mitigation Strategies**: Propose security controls to mitigate identified risks (e.g., authentication, encryption, logging).
    - **Documentation and Review**: Document the findings and periodically review the threat model as the architecture evolves.
 
-2. **Question: What is the difference between threat modeling and risk assessment? How do you incorporate both in your security strategy?**
+## 2. Threat modeling vs risk assessment
+
+What is the difference between threat modeling and risk assessment? How do you incorporate both in your security strategy?**
 
    **Context**: Understanding the distinction between these two concepts is crucial for developing a comprehensive security approach.
 
