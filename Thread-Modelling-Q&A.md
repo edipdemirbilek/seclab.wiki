@@ -340,3 +340,193 @@ How would you address emerging threats in threat modeling?
    - **Feedback Loops**: Create feedback loops to update threat models based on new threat intelligence and incidents.
    - **Adaptability**: Encourage a culture of adaptability within the team, ensuring that security practices evolve with changing threats.
    - **Training**: Recommend ongoing training for security and development teams to stay informed about the latest threats and vulnerabilities.
+
+## 26. Cloud-native application
+
+Describe how you would conduct a threat modeling session for a new cloud-native application. What steps would you take?
+
+   **Context**: Cloud-native applications often involve microservices, which can introduce unique challenges.
+
+   **Key Points to Consider**:
+   - **Identify Stakeholders**: Gather a cross-functional team including developers, architects, and security professionals.
+   - **Map Architecture**: Create a visual representation of the application architecture, including microservices, APIs, and data stores.
+   - **Identify Threats**: Use a framework like STRIDE to identify potential threats to each component.
+   - **Evaluate Risks**: Assess the likelihood and impact of each identified threat, prioritizing based on criticality.
+   - **Mitigation Strategies**: Develop actionable recommendations to address the identified threats.
+
+## 27. IoT device
+
+How would you perform threat modeling for an IoT device and its ecosystem?
+
+   **Context**: IoT devices present unique security challenges due to their connectivity and often limited security capabilities.
+
+   **Key Points to Consider**:
+   - **Identify Device Functionality**: Understand what the IoT device does, how it communicates, and what data it collects.
+   - **Data Flow Analysis**: Map the data flow between the device, cloud services, and user interfaces.
+   - **Threat Identification**: Discuss potential threats such as:
+     - Unauthorized access to the device or data.
+     - Data interception during transmission.
+     - Physical tampering of the device.
+   - **Mitigation Strategies**: Recommend security measures like device authentication, secure communication protocols (e.g., MQTT over TLS), and regular firmware updates.
+
+## 28. Dynamic environments
+
+How would you ensure that threat modeling is a continuous process rather than a one-time activity?
+
+   **Context**: Continuous threat modeling is essential in dynamic environments.
+
+   **Key Points to Consider**:
+   - **Integration into Agile Processes**: Incorporate threat modeling into agile ceremonies, such as sprint planning or retrospectives.
+   - **Regular Reviews**: Establish a schedule for regular reviews of threat models, especially after significant changes to the system.
+   - **Feedback Mechanisms**: Create feedback loops to update threat models based on security incidents and newly discovered vulnerabilities.
+   - **Training and Awareness**: Foster a culture of security awareness among teams, encouraging them to think critically about threats continuously.
+
+## 29. Sensitive data
+
+What specific threats would you consider when modeling an API that provides sensitive data to external clients?
+
+   **Context**: APIs often serve as critical access points for sensitive data.
+
+   **Key Points to Consider**:
+   - **Authentication and Authorization**: Ensure robust authentication mechanisms (e.g., OAuth 2.0) and proper authorization checks for each API endpoint.
+   - **Data Exposure**: Assess risks of unintentional data exposure, such as through overly permissive responses or verbose error messages.
+   - **Rate Limiting**: Consider denial-of-service attacks and implement rate limiting to mitigate excessive request attempts.
+   - **Input Validation**: Discuss the importance of input validation to prevent injection attacks (e.g., SQL injection, command injection).
+
+## 30. third-party dependencies
+
+How would you assess third-party dependencies in your threat modeling process?
+
+   **Context**: Many applications rely on third-party libraries or services, which can introduce vulnerabilities.
+
+   **Key Points to Consider**:
+   - **Dependency Mapping**: Maintain a clear inventory of all third-party libraries and services used in the application.
+   - **Vulnerability Assessment**: Use tools like Snyk or OWASP Dependency-Check to identify known vulnerabilities in dependencies.
+   - **Supply Chain Risks**: Assess risks associated with the supply chain, including potential compromises of third-party services.
+   - **Mitigation Strategies**: Recommend practices such as regular updates, using vetted libraries, and conducting security assessments of third-party services.
+
+## 31. Secure software design principles
+
+Describe the role of threat modeling in secure software design principles.
+
+   **Context**: Secure software design is a key aspect of building resilient applications.
+
+   **Key Points to Consider**:
+   - **Principle of Least Privilege**: Discuss how threat modeling helps identify the least privilege access needed for components and users.
+   - **Defense in Depth**: Explain how multiple layers of security controls can be identified and implemented through threat modeling.
+   - **Fail Securely**: Consider scenarios where components fail and ensure that fallback mechanisms don’t expose vulnerabilities.
+   - **Secure Defaults**: Emphasize the importance of starting with secure configurations and settings during design.
+
+## 32. Learning from incidents
+
+How would you evaluate the effectiveness of your threat modeling efforts after a security incident?
+
+   **Context**: Learning from incidents is critical for continuous improvement.
+
+   **Key Points to Consider**:
+   - **Post-Mortem Analysis**: Conduct a thorough analysis of the incident, identifying gaps in the threat modeling process.
+   - **Root Cause Analysis**: Determine the root causes and how they relate to the identified threats.
+   - **Update Threat Models**: Revise threat models based on findings from the incident to address any overlooked threats or weaknesses.
+   - **Training**: Use insights from the incident to provide training to the team and enhance security awareness.
+
+## 33. Machine learning application
+
+Can you explain how you would model threats for a machine learning application? What unique aspects would you consider?
+
+   **Context**: Machine learning applications introduce specific challenges related to data and algorithms.
+
+   **Key Points to Consider**:
+   - **Data Security**: Assess threats to training data integrity and confidentiality (e.g., data poisoning attacks).
+   - **Model Security**: Discuss risks related to model theft or reverse engineering.
+   - **Bias and Fairness**: Evaluate threats related to biased data leading to unfair model outcomes.
+   - **Mitigation Strategies**: Recommend practices such as data validation, monitoring for adversarial attacks, and implementing explainability mechanisms.
+
+## 34. Hybrid cloud environment
+
+How would you conduct a threat modeling exercise for a hybrid cloud environment?
+
+   **Context**: Hybrid environments combine on-premises and cloud resources, introducing complexity.
+
+   **Key Points to Consider**:
+   - **Identify Resources**: Catalog all resources in both on-premises and cloud environments.
+   - **Data Flow Mapping**: Map how data flows between on-premises systems and cloud services.
+   - **Unique Threats**: Identify threats specific to hybrid setups, such as:
+     - Insecure data transmission between environments.
+     - Misconfigured hybrid connectivity (e.g., VPNs, direct connections).
+   - **Mitigation Strategies**: Suggest secure communication protocols, access controls, and regular audits of configurations.
+
+## 35. Communicating TM
+
+What strategies would you recommend for effectively communicating threat modeling findings to non-technical stakeholders?
+
+   **Context**: Communicating security findings to diverse audiences is vital for fostering understanding and support.
+
+   **Key Points to Consider**:
+   - **Use Visuals**: Create diagrams and flowcharts to visually represent threats and data flows, making them more accessible.
+   - **Simplified Language**: Avoid technical jargon and explain concepts in plain language.
+   - **Business Impact**: Focus on the potential business impact of identified threats to resonate with stakeholders’ concerns.
+   - **Actionable Recommendations**: Provide clear, actionable recommendations that stakeholders can understand and support.
+
+## 36. Payment processing system
+
+How would you approach threat modeling for a payment processing system? What specific threats would you consider?
+
+   **Context**: Payment processing systems are highly regulated and must be secure.
+
+   **Key Points to Consider**:
+   - **Identify Sensitive Data**: Recognize sensitive data involved, such as credit card information and personal identifiers.
+   - **Common Threats**: Discuss specific threats like:
+     - Man-in-the-middle attacks during transactions.
+     - Payment fraud and unauthorized transactions.
+     - Compliance failures (e.g., PCI DSS violations).
+   - **Mitigation Strategies**: Recommend encryption for data in transit, regular security assessments, and secure transaction processing protocols.
+
+## 37. Conflicting security requirements
+
+How do you handle conflicting security requirements during threat modeling?
+
+   **Context**: Security requirements may conflict with business objectives or user experience.
+
+   **Key Points to Consider**:
+   - **Prioritize Risks**: Evaluate risks based on potential impact and likelihood, prioritizing critical assets and data.
+   - **Stakeholder Engagement**: Involve relevant stakeholders in discussions to balance security with business needs.
+   - **Compromise Solutions**: Suggest compromise solutions that enhance security without overly burdening users or hindering business operations.
+   - **Documentation**: Document the rationale for decisions made during the threat modeling process to provide clarity and accountability.
+
+## 38. Compliance frameworks
+
+How do you integrate threat modeling with compliance frameworks like NIST, ISO, or CIS?
+
+   **Context**: Integrating threat modeling with compliance ensures that security practices align with regulatory requirements.
+
+   **Key Points to Consider**:
+   - **Mapping Controls**: Identify how threat modeling aligns with specific controls or requirements within the compliance framework.
+   - **Documentation**: Ensure that threat modeling findings are documented in a way that meets compliance standards.
+   - **Continuous Monitoring**: Emphasize the need for ongoing assessments to remain compliant as regulations evolve.
+   - **Training**: Provide training to teams on compliance requirements and how threat modeling supports adherence.
+
+## 39. DevSecOps practices
+
+What role does threat modeling play in securing DevSecOps practices?
+
+   **Context**: DevSecOps emphasizes integrating security into the development and operations process.
+
+   **Key Points to Consider**:
+   - **Early Security Involvement**: Highlight the importance of including security early in the development lifecycle through threat modeling.
+   - **Automation**: Discuss how automated threat modeling tools can be integrated into CI/CD pipelines.
+   - **Collaboration**: Foster collaboration between
+
+ development, security, and operations teams to ensure security is a shared responsibility.
+   - **Continuous Improvement**: Use insights from threat modeling to drive continuous improvement in security practices within the DevSecOps framework.
+
+## 40. Maturity of an organization
+
+Describe how you would evaluate the maturity of an organization's threat modeling practices.
+
+   **Context**: Understanding maturity helps organizations improve their security posture.
+
+   **Key Points to Consider**:
+   - **Assessment Criteria**: Define criteria for evaluating maturity, such as the frequency of threat modeling exercises and stakeholder involvement.
+   - **Documentation Quality**: Assess the quality of documentation related to threat models and associated security controls.
+   - **Integration with Processes**: Evaluate how well threat modeling is integrated into the software development lifecycle and operational practices.
+   - **Feedback Mechanisms**: Look for feedback loops that incorporate lessons learned from incidents and threat assessments into future modeling efforts.
