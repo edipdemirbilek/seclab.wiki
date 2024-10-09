@@ -1,6 +1,4 @@
-## Example #1
-
-### Code
+## Example 01
 
 Here’s a Python code example with several security vulnerabilities and issues. Let’s dive in:
 
@@ -90,3 +88,20 @@ Here are the key security issues in this code:
    - The code uses `Fernet.generate_key()` to create a session ID, which is not intended as a session identifier and is not appropriate for secure session management.
    - **Solution**: Use a secure, randomly generated identifier with sufficient entropy. Consider using an established library for session management.
 
+## Example 02
+## Example 03
+## Example 04
+## Example 05
+## Example 06
+## Example 07
+## Example 08
+## Example 09
+## Example 10
+## Example 11
+## Example 12
+## Example 13
+## Example 14
+## Example 15
+## Example 16
+## Example 17
+## Example 18
