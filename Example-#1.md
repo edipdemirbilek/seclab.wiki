@@ -1,3 +1,6 @@
+## Example #1
+### Code
+
 Here’s a Python code example with several security vulnerabilities and issues. After the code, I’ll go over the key problems so you can compare them with your findings. Let’s dive in:
 
 ```python
