@@ -1,7 +1,8 @@
 ## Example #1
+
 ### Code
 
-Here’s a Python code example with several security vulnerabilities and issues. After the code, I’ll go over the key problems so you can compare them with your findings. Let’s dive in:
+Here’s a Python code example with several security vulnerabilities and issues. Let’s dive in:
 
 ```python
 import sqlite3
@@ -89,4 +90,3 @@ Here are the key security issues in this code:
    - The code uses `Fernet.generate_key()` to create a session ID, which is not intended as a session identifier and is not appropriate for secure session management.
    - **Solution**: Use a secure, randomly generated identifier with sufficient entropy. Consider using an established library for session management.
 
-This should give you a good basis for understanding the vulnerabilities and how to address them. Let me know if you’d like to go deeper into any of these points or if you’d like a different type of example!
