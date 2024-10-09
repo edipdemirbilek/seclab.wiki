@@ -1,4 +1,4 @@
-## API and Database Operations
+## 1. Database Operations
 
 Here’s a Python code example with several security vulnerabilities and issues. Let’s dive in:
 
@@ -88,7 +88,7 @@ Here are the key security issues in this code:
    - The code uses `Fernet.generate_key()` to create a session ID, which is not intended as a session identifier and is not appropriate for secure session management.
    - **Solution**: Use a secure, randomly generated identifier with sufficient entropy. Consider using an established library for session management.
 
-## A web application that handles user data
+## 2. Web application
 
 Here’s another example Python script, this time focusing on a web application that handles user data. This code includes various security flaws, particularly around input handling, authorization, and session management.
 
@@ -197,7 +197,7 @@ Here are the main security vulnerabilities in this example:
    - The `delete_user` function does not check if the requester is an admin, allowing any user to delete accounts.
    - **Solution**: Implement strict access control checks to ensure only authorized users can perform sensitive actions like account deletion.
 
-## API that interacts with a file system and executes shell commands
+## 3. File system API
 
 Here’s another example Python script, this time simulating an API that interacts with a file system and executes shell commands. This example includes various security vulnerabilities related to file handling, command injection, and error handling.
 
@@ -304,7 +304,7 @@ Here are the key security issues identified in this code:
    - In addition to command injection, using `os.popen()` is generally unsafe for command execution in web applications.
    - **Solution**: If external commands must be executed, use `subprocess.run()` with argument lists to avoid shell injection risks.
 
-## User management system with a simple REST API
+## 4. User management system
 
 Here’s another example Python script, this time involving a user management system with a simple REST API that allows users to register, log in, and update their profiles. This example includes vulnerabilities related to authentication, authorization, and data exposure.
 
@@ -448,9 +448,409 @@ Here are the main security vulnerabilities identified in this code:
    - Although parameterized queries are used, it’s essential to maintain this practice and avoid direct concatenation in future updates.
    - **Solution**: Continue to use parameterized queries consistently to avoid SQL injection risks.
 
-## Example 05
-## Example 06
-## Example 07
+## 5. File sharing application 
+
+Here’s another example Python script, this time featuring a file-sharing application with endpoints for uploading, downloading, and sharing files. This code includes vulnerabilities related to file handling, user authentication, and access control, which could be useful for evaluating potential security risks.
+
+```python
+import os
+from flask import Flask, request, jsonify, send_file
+import jwt
+from werkzeug.utils import secure_filename
+
+app = Flask(__name__)
+UPLOAD_FOLDER = '/tmp/uploads'
+SECRET_KEY = 'supersecretkey'
+app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+
+users = {
+    "alice": {"password": "password123", "role": "user"},
+    "bob": {"password": "admin123", "role": "admin"}
+}
+
+def generate_token(username):
+    token = jwt.encode({'username': username}, SECRET_KEY, algorithm='HS256')
+    return token
+
+@app.route('/login', methods=['POST'])
+def login():
+    username = request.json.get('username')
+    password = request.json.get('password')
+
+    # Insecure password storage and comparison
+    if username in users and users[username]['password'] == password:
+        token = generate_token(username)
+        return jsonify({'token': token})
+    else:
+        return jsonify({'error': 'Invalid credentials'}), 401
+
+@app.route('/upload', methods=['POST'])
+def upload_file():
+    token = request.headers.get('Authorization')
+    if not token:
+        return jsonify({'error': 'Token required'}), 401
+
+    # No proper token validation
+    decoded_token = jwt.decode(token, SECRET_KEY, algorithms=['HS256'])
+    username = decoded_token['username']
+
+    if 'file' not in request.files:
+        return jsonify({'error': 'No file uploaded'}), 400
+   
+    file = request.files['file']
+    filename = secure_filename(file.filename)
+
+    # No check on file type, which can lead to arbitrary file upload
+    file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
+
+    return jsonify({'status': 'File uploaded successfully'})
+
+@app.route('/download', methods=['GET'])
+def download_file():
+    filename = request.args.get('filename')
+    token = request.headers.get('Authorization')
+   
+    if not filename or not token:
+        return jsonify({'error': 'Filename and token required'}), 400
+
+    decoded_token = jwt.decode(token, SECRET_KEY, algorithms=['HS256'])
+    username = decoded_token['username']
+
+    # No check if user has permission to download the file
+    file_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+   
+    if not os.path.exists(file_path):
+        return jsonify({'error': 'File not found'}), 404
+   
+    return send_file(file_path)
+
+@app.route('/delete', methods=['POST'])
+def delete_file():
+    filename = request.json.get('filename')
+    token = request.headers.get('Authorization')
+   
+    if not filename or not token:
+        return jsonify({'error': 'Filename and token required'}), 400
+
+    decoded_token = jwt.decode(token, SECRET_KEY, algorithms=['HS256'])
+    username = decoded_token['username']
+
+    # No authorization check, allowing any user to delete any file
+    file_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+   
+    if not os.path.exists(file_path):
+        return jsonify({'error': 'File not found'}), 404
+   
+    os.remove(file_path)
+    return jsonify({'status': 'File deleted successfully'})
+
+if __name__ == '__main__':
+    if not os.path.exists(UPLOAD_FOLDER):
+        os.makedirs(UPLOAD_FOLDER)
+    app.run(debug=True)
+```
+
+### Code Review Analysis
+Here are the main security vulnerabilities in this code:
+
+1. **Insecure Password Management** (`login` function):
+   - Passwords are stored in plaintext, making them vulnerable to exposure.
+   - **Solution**: Store hashed passwords using a secure hashing algorithm like bcrypt or Argon2, and never store plaintext passwords.
+
+2. **Unvalidated JWTs**:
+   - The code does not check token expiration or include user role information within the token, allowing tokens to be reused indefinitely.
+   - **Solution**: Add expiration claims (`exp`) and validate tokens properly. Consider using role-based claims within the token to control access to certain actions.
+
+3. **Arbitrary File Uploads** (`upload_file` function):
+   - The application allows any file type to be uploaded without checking file content or type, increasing the risk of malicious file uploads.
+   - **Solution**: Restrict uploads to specific file types (e.g., `.jpg`, `.png`, `.pdf`) and perform file scanning for malware if necessary.
+
+4. **Insecure File Downloads** (`download_file` function):
+   - The code does not verify that the user has permission to access the requested file. Any authenticated user can access any file by providing its name.
+   - **Solution**: Implement file ownership checks or file access permissions to ensure that users can only access their own files or those they are explicitly allowed to access.
+
+5. **Insecure File Deletion** (`delete_file` function):
+   - The `delete_file` function does not check user permissions, allowing any user to delete any file by specifying its name.
+   - **Solution**: Validate that the user has the appropriate permissions to delete the specified file.
+
+6. **No Role-Based Access Control**:
+   - The application lacks RBAC, meaning any authenticated user can access, download, or delete files, even if they are not an admin.
+   - **Solution**: Implement RBAC to restrict certain actions (like file deletion) to authorized roles (e.g., admin only).
+
+7. **No Input Validation for Filenames** (`download_file` and `delete_file` functions):
+   - The application does not validate `filename` inputs, which could lead to path traversal attacks.
+   - **Solution**: Use `secure_filename()` from `werkzeug` and restrict file access to a specific folder, checking for potential path traversal attempts.
+
+8. **Hardcoded Secret Key**:
+   - The secret key is hardcoded in the codebase, which could lead to security issues if the code is exposed.
+   - **Solution**: Store the secret key securely in an environment variable or a secure secrets management service.
+
+## 6. AWS Lambda Function
+
+This AWS Lambda function, written in Python, handles user authentication, file uploads to S3, and user data storage in DynamoDB. It exposes an API Gateway endpoint for these operations.
+
+```python
+import json
+import boto3
+import hashlib
+import jwt
+import os
+
+# AWS service clients
+dynamodb = boto3.resource('dynamodb')
+s3 = boto3.client('s3')
+table = dynamodb.Table('Users')
+bucket_name = 'user-files-bucket'
+SECRET_KEY = 'supersecretkey'
+
+def lambda_handler(event, context):
+    action = event.get('action')
+
+    if action == 'register':
+        return register(event)
+    elif action == 'upload_file':
+        return upload_file(event)
+    elif action == 'get_user_data':
+        return get_user_data(event)
+    else:
+        return {
+            'statusCode': 400,
+            'body': json.dumps({'error': 'Invalid action'})
+        }
+
+def register(event):
+    username = event.get('username')
+    password = event.get('password')
+   
+    # Weak hashing with SHA-256 instead of a password hash algorithm
+    hashed_password = hashlib.sha256(password.encode()).hexdigest()
+
+    # Storing user credentials in DynamoDB without encryption
+    table.put_item(Item={'username': username, 'password': hashed_password})
+
+    return {
+        'statusCode': 200,
+        'body': json.dumps({'status': 'User registered successfully'})
+    }
+
+def upload_file(event):
+    token = event.get('Authorization')
+    if not token:
+        return {
+            'statusCode': 401,
+            'body': json.dumps({'error': 'Authorization token required'})
+        }
+   
+    decoded_token = jwt.decode(token, SECRET_KEY, algorithms=['HS256'])
+    username = decoded_token['username']
+   
+    # No file type validation or restriction on S3 uploads
+    file_content = event['file_content']
+    filename = f"{username}/{event['filename']}"
+    s3.put_object(Bucket=bucket_name, Key=filename, Body=file_content)
+   
+    return {
+        'statusCode': 200,
+        'body': json.dumps({'status': 'File uploaded successfully'})
+    }
+
+def get_user_data(event):
+    token = event.get('Authorization')
+    if not token:
+        return {
+            'statusCode': 401,
+            'body': json.dumps({'error': 'Authorization token required'})
+        }
+   
+    decoded_token = jwt.decode(token, SECRET_KEY, algorithms=['HS256'])
+    username = decoded_token['username']
+   
+    # Exposing sensitive user data from DynamoDB without filtering or encryption
+    response = table.get_item(Key={'username': username})
+    if 'Item' not in response:
+        return {
+            'statusCode': 404,
+            'body': json.dumps({'error': 'User not found'})
+        }
+   
+    return {
+        'statusCode': 200,
+        'body': json.dumps(response['Item'])
+    }
+```
+
+### Code Review Analysis
+
+Here’s a breakdown of the vulnerabilities relevant to AWS and Amazon’s tech stack:
+
+1. **Insecure Password Storage** (`register` function):
+   - The code hashes passwords with SHA-256, which is inadequate for password storage because it is fast and lacks protection against brute-force attacks.
+   - **Solution**: Use AWS Cognito for secure user management, or employ a password hashing algorithm like bcrypt if DynamoDB must be used.
+
+2. **No Input Validation on S3 File Uploads** (`upload_file` function):
+   - File uploads to S3 are unrestricted, and no checks on file type or size are implemented, which can lead to malware uploads or excessive storage costs.
+   - **Solution**: Validate file content type and enforce file size limits. You could also configure an S3 bucket policy to restrict access further.
+
+3. **Insecure JWT Management**:
+   - JWT tokens lack expiration or refresh mechanisms, which can lead to unauthorized access if tokens are compromised.
+   - **Solution**: Add an expiration claim (`exp`) to JWTs and implement token revocation. AWS Cognito or API Gateway with IAM roles could provide more secure options.
+
+4. **Lack of Encryption for Sensitive Data in DynamoDB** (`register` and `get_user_data` functions):
+   - User passwords are stored unencrypted in DynamoDB, exposing them if access is compromised.
+   - **Solution**: Enable server-side encryption on DynamoDB and encrypt sensitive data before storing it. AWS KMS can be used for managing encryption keys.
+
+5. **Exposing Sensitive Data Without Proper Filtering** (`get_user_data` function):
+   - User information is retrieved and returned as-is from DynamoDB, which could include sensitive data such as hashed passwords.
+   - **Solution**: Filter sensitive information before returning it to the client, and ensure least privilege access to DynamoDB with IAM policies.
+
+6. **Hardcoded Secrets in Code**:
+   - The `SECRET_KEY` used for JWT encoding is hardcoded, which could lead to security issues if the code is exposed.
+   - **Solution**: Use AWS Secrets Manager or Parameter Store to manage secrets securely.
+
+7. **IAM Role Misconfiguration**:
+   - While not directly shown in this code, Lambda functions often need specific IAM roles for DynamoDB and S3 access. Overly permissive roles could allow data leaks or unauthorized access.
+   - **Solution**: Define a least privilege IAM role for the Lambda function that only grants access to the required S3 bucket and DynamoDB table.
+
+## 7. AWS serverless architecture
+
+Here's another example, this time focusing on an AWS serverless architecture that incorporates API Gateway, AWS Lambda, and Amazon RDS (PostgreSQL) to manage user records and financial transactions. The example includes vulnerabilities common in such environments, such as improper IAM configurations, SQL injection risks, and insecure API key handling.
+
+This Python code simulates a Lambda function integrated with API Gateway to handle user management and financial transactions. Data is stored in an Amazon RDS PostgreSQL database.
+
+```python
+import json
+import boto3
+import psycopg2
+import os
+
+# Hardcoded database credentials
+DB_HOST = "[rds-instance.amazonaws.com](http://rds-instance.amazonaws.com/)"
+DB_NAME = "finances"
+DB_USER = "admin"
+DB_PASS = "password123"  # Hardcoded credentials
+SECRET_KEY = "mysecretkey"  # Hardcoded JWT secret
+
+def lambda_handler(event, context):
+    action = event.get('action')
+    if action == 'create_user':
+        return create_user(event)
+    elif action == 'record_transaction':
+        return record_transaction(event)
+    elif action == 'get_balance':
+        return get_balance(event)
+    else:
+        return {
+            'statusCode': 400,
+            'body': json.dumps({'error': 'Invalid action'})
+        }
+
+def create_user(event):
+    username = event.get('username')
+    password = event.get('password')  # No password hashing
+    conn = get_db_connection()
+    cursor = conn.cursor()
+   
+    # SQL Injection vulnerability
+    cursor.execute(f"INSERT INTO users (username, password) VALUES ('{username}', '{password}')")
+    conn.commit()
+   
+    cursor.close()
+    conn.close()
+    return {
+        'statusCode': 200,
+        'body': json.dumps({'status': 'User created successfully'})
+    }
+
+def record_transaction(event):
+    token = event.get('Authorization')
+    decoded_token = decode_jwt(token)
+    user_id = decoded_token['user_id']
+    amount = event.get('amount')
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    # No validation on the transaction amount or checks for valid user
+    cursor.execute(f"INSERT INTO transactions (user_id, amount) VALUES ({user_id}, {amount})")
+    conn.commit()
+   
+    cursor.close()
+    conn.close()
+    return {
+        'statusCode': 200,
+        'body': json.dumps({'status': 'Transaction recorded successfully'})
+    }
+
+def get_balance(event):
+    token = event.get('Authorization')
+    decoded_token = decode_jwt(token)
+    user_id = decoded_token['user_id']
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    # SQL Injection vulnerability due to unparameterized query
+    cursor.execute(f"SELECT SUM(amount) FROM transactions WHERE user_id = {user_id}")
+    balance = cursor.fetchone()[0] or 0
+   
+    cursor.close()
+    conn.close()
+    return {
+        'statusCode': 200,
+        'body': json.dumps({'balance': balance})
+    }
+
+def get_db_connection():
+    return psycopg2.connect(
+        host=DB_HOST,
+        database=DB_NAME,
+        user=DB_USER,
+        password=DB_PASS
+    )
+
+def decode_jwt(token):
+    # Decoding JWT without proper validation
+    import jwt
+    decoded = jwt.decode(token, SECRET_KEY, algorithms=['HS256'])
+    return decoded
+```
+
+### Code Review Analysis
+
+Here are some vulnerabilities and security flaws specific to the AWS and Amazon RDS environment:
+
+1. **Hardcoded Database Credentials**:
+   - Database credentials (`DB_USER` and `DB_PASS`) are hardcoded into the Lambda function, posing a security risk if the code is compromised.
+   - **Solution**: Use AWS Secrets Manager or Parameter Store to store and retrieve credentials securely, reducing the risk of exposure.
+
+2. **SQL Injection Vulnerabilities** (`create_user` and `get_balance` functions):
+   - User input is directly interpolated into SQL queries without parameterization, making the application susceptible to SQL injection attacks.
+   - **Solution**: Use parameterized queries to prevent SQL injection, such as `cursor.execute("INSERT INTO users (username, password) VALUES (%s, %s)", (username, password))`.
+
+3. **Insecure JWT Handling** (`decode_jwt` function):
+   - The function decodes JWT tokens without checking expiration or other claims that verify token validity.
+   - **Solution**: Use Cognito to manage user sessions and handle JWT validation, or add proper validation checks such as `exp` (expiration) claim.
+
+4. **Lack of Password Hashing** (`create_user` function):
+   - Passwords are stored as plaintext in the database, making them vulnerable if the database is breached.
+   - **Solution**: Hash passwords using a secure hashing algorithm (like bcrypt) before storing them.
+
+5. **No Validation on Transaction Amount** (`record_transaction` function):
+   - The function does not check for valid amounts, allowing potentially negative or excessively large values to be recorded, which could lead to data integrity issues.
+   - **Solution**: Add validation checks to ensure transaction amounts are within expected ranges.
+
+6. **IAM Over-Permission**:
+   - Often, Lambda functions are granted broad permissions to interact with RDS, which can result in excessive access if not properly configured.
+   - **Solution**: Define a least privilege IAM role with specific permissions for each Lambda function action.
+
+7. **Insufficient API Authorization**:
+   - The function allows anyone with a JWT to access user data without verifying the user's role or access rights.
+   - **Solution**: Implement access control mechanisms to verify roles and restrict access based on the user's permissions.
+
+8. **Potential Resource Exhaustion**:
+   - There is no limit or control over the number of transactions that can be recorded or retrieved, which could lead to resource exhaustion.
+   - **Solution**: Implement rate limiting and throttle API calls through API Gateway, and apply pagination for database queries if necessary.
+
+
+
 ## Example 08
 ## Example 09
 ## Example 10
