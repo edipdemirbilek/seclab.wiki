@@ -1,6 +1,6 @@
 ## 1. Microservices architecture
 
-Can you describe how you would perform threat modeling for a new microservices architecture? What steps would you take?**
+Can you describe how you would perform threat modeling for a new microservices architecture? What steps would you take?
 
    **Context**: You should be familiar with the common threats associated with distributed systems.
 
@@ -14,7 +14,7 @@ Can you describe how you would perform threat modeling for a new microservices a
 
 ## 2. Threat modeling vs risk assessment
 
-What is the difference between threat modeling and risk assessment? How do you incorporate both in your security strategy?**
+What is the difference between threat modeling and risk assessment? How do you incorporate both in your security strategy?
 
    **Context**: Understanding the distinction between these two concepts is crucial for developing a comprehensive security approach.
 
@@ -23,7 +23,9 @@ What is the difference between threat modeling and risk assessment? How do you i
    - **Risk Assessment**: Involves evaluating the potential impact of identified threats and vulnerabilities on the organization. It includes likelihood, impact analysis, and prioritization of risks.
    - **Integration**: Explain how you would use threat modeling to inform the risk assessment process, ensuring that identified threats are evaluated in terms of their potential business impact.
 
-3. **Question: How would you handle a situation where a security vulnerability is found in a third-party service integrated with your application?**
+## 3. Third-party services
+
+How would you handle a situation where a security vulnerability is found in a third-party service integrated with your application?
 
    **Key Points to Consider**:
    - **Assessment**: Evaluate the severity of the vulnerability and its potential impact on your application.
@@ -34,7 +36,9 @@ What is the difference between threat modeling and risk assessment? How do you i
      - Considering alternative solutions if the vulnerability is critical and cannot be mitigated.
    - **Documentation**: Keep records of the vulnerability, your assessment, and the actions taken for future reference.
 
-4. **Question: Describe a time when you identified a significant threat to an application. What steps did you take to address it?**
+## 4. Practical Experience
+
+Describe a time when you identified a significant threat to an application. What steps did you take to address it?
 
    **Context**: This behavioral question assesses your practical experience with threat identification and resolution.
 
@@ -48,7 +52,9 @@ What is the difference between threat modeling and risk assessment? How do you i
      - Testing and validating the effectiveness of the implemented measures.
    - **Outcome**: Share the results of your actions and any lessons learned.
 
-5. **Question: How do you prioritize security risks when performing threat modeling? What factors do you consider?**
+## 5. Prioritize security risks
+
+How do you prioritize security risks when performing threat modeling? What factors do you consider?
 
    **Context**: This question assesses your ability to balance security concerns with business priorities.
 
@@ -59,8 +65,9 @@ What is the difference between threat modeling and risk assessment? How do you i
    - **Regulatory Compliance**: Factor in any legal or regulatory requirements that may impact prioritization.
    - **Resource Availability**: Consider the availability of resources (time, personnel, budget) for implementing security measures.
 
+## 6. Attack surfaces
 
-6. **Question: Can you explain the concept of attack surfaces and how you would assess the attack surface of a web application?**
+Can you explain the concept of attack surfaces and how you would assess the attack surface of a web application?
 
    **Context**: Understanding the attack surface is crucial for identifying potential vulnerabilities.
 
@@ -76,7 +83,9 @@ What is the difference between threat modeling and risk assessment? How do you i
      - Identifying all entry points, data flows, and integrations.
      - Using tools for static and dynamic analysis to discover potential vulnerabilities.
 
-7. **Question: How would you approach threat modeling for a new feature that involves user data collection?**
+## 7. Applications handling sensitive user information
+
+How would you approach threat modeling for a new feature that involves user data collection?
 
    **Context**: This scenario is relevant for applications handling sensitive user information.
 
@@ -92,7 +101,9 @@ What is the difference between threat modeling and risk assessment? How do you i
      - Encrypting data at rest and in transit.
      - Conducting regular security audits and assessments.
 
-8. **Question: Describe how you would incorporate threat modeling into the software development lifecycle (SDLC).**
+## 8. Software development lifecycle (SDLC)
+
+Describe how you would incorporate threat modeling into the software development lifecycle (SDLC).
 
    **Context**: Understanding how to integrate security practices into the SDLC is vital for security engineering roles.
 
@@ -102,7 +113,9 @@ What is the difference between threat modeling and risk assessment? How do you i
    - **Collaboration**: Encourage collaboration between security, development, and product teams to ensure that security concerns are addressed early.
    - **Documentation**: Maintain thorough documentation of threat models and associated mitigation strategies to inform future development efforts.
 
-9. **Question: How would you evaluate the security of an API in terms of threat modeling? What specific threats would you consider?**
+## 9. API
+
+How would you evaluate the security of an API in terms of threat modeling? What specific threats would you consider?
 
    **Context**: APIs are critical components in many applications, making their security essential.
 
@@ -116,7 +129,9 @@ What is the difference between threat modeling and risk assessment? How do you i
      - **Denial of Service**: Overloading the API with excessive requests.
      - **Information Disclosure**: Leaking sensitive data through error messages or misconfigured endpoints.
 
-10. **Question: Can you provide an example of a threat modeling exercise you've conducted? What was the outcome?**
+## 10. Practical Experience
+
+Can you provide an example of a threat modeling exercise you've conducted? What was the outcome?
 
    **Context**: This question assesses your practical experience with threat modeling.
 
@@ -129,7 +144,9 @@ What is the difference between threat modeling and risk assessment? How do you i
    - **Mitigation Strategies**: Discuss the security measures you recommended or implemented based on your findings.
    - **Outcome**: Share the results, such as improved security posture, successful audits, or positive feedback from stakeholders.
 
-11. **Question: How would you handle a situation where a security vulnerability was identified post-deployment? What steps would you take?**
+## 11. Post-deployment
+
+How would you handle a situation where a security vulnerability was identified post-deployment? What steps would you take?
 
    **Context**: Vulnerabilities can arise even after thorough threat modeling and testing.
 
@@ -142,7 +159,9 @@ What is the difference between threat modeling and risk assessment? How do you i
    - **Monitoring**: Increase monitoring of affected systems to detect any exploitation attempts.
    - **Post-Incident Review**: After remediation, conduct a review to identify lessons learned and improve future threat modeling and security practices.
 
-12. **Question: What are the common pitfalls in threat modeling, and how can they be avoided?**
+## 12. Common pitfalls
+
+What are the common pitfalls in threat modeling, and how can they be avoided?
 
    **Context**: Understanding the challenges in threat modeling can help you effectively address security concerns.
 
@@ -152,7 +171,9 @@ What is the difference between threat modeling and risk assessment? How do you i
    - **Ignoring Non-Functional Requirements**: Consider performance, usability, and compliance aspects alongside security threats.
    - **Static Approach**: Threat modeling should be an iterative process that evolves with the application. Regularly update models based on changes and new threats.
 
-13. **Question: How would you approach threat modeling for a serverless architecture (e.g., AWS Lambda)? What unique threats would you consider?**
+## 13. Serverless architectures
+
+How would you approach threat modeling for a serverless architecture (e.g., AWS Lambda)? What unique threats would you consider?
 
    **Context**: Serverless architectures are increasingly popular, but they come with their own set of security challenges.
 
@@ -165,7 +186,9 @@ What is the difference between threat modeling and risk assessment? How do you i
      - Dependency vulnerabilities (libraries used within Lambda functions).
    - **Mitigation Strategies**: Suggest practices like using AWS IAM roles with least privilege, VPC configurations, and implementing API Gateway security features.
 
-14. **Question: How do you use threat modeling to enhance incident response planning?**
+## 14. Incident response planning
+
+How do you use threat modeling to enhance incident response planning?
 
    **Context**: Understanding the intersection of threat modeling and incident response is critical for a security engineer.
 
@@ -175,7 +198,9 @@ What is the difference between threat modeling and risk assessment? How do you i
    - **Playbooks**: Create playbooks for different threat scenarios, detailing steps to contain, eradicate, and recover from incidents.
    - **Testing and Review**: Regularly test and update incident response plans based on evolving threat models and past incidents.
 
-15. **Question: What role does threat modeling play in cloud security?**
+## 15. Cloud security
+
+What role does threat modeling play in cloud security?
 
    **Context**: As organizations migrate to the cloud, understanding its security implications is essential.
 
@@ -185,7 +210,9 @@ What is the difference between threat modeling and risk assessment? How do you i
    - **Configuration Management**: Discuss the importance of secure configurations and regular audits to identify misconfigurations.
    - **Third-Party Risks**: Mention the potential risks associated with third-party services and how to assess their security posture.
 
-16. **Question: Describe how you would model threats for a mobile application. What unique considerations would you include?**
+## 16. Mobile application
+
+Describe how you would model threats for a mobile application. What unique considerations would you include?
 
    **Context**: Mobile applications have different threat landscapes compared to web applications.
 
@@ -195,7 +222,9 @@ What is the difference between threat modeling and risk assessment? How do you i
    - **Network Security**: Assess risks during data transmission, including man-in-the-middle attacks and SSL/TLS vulnerabilities.
    - **Mitigation Strategies**: Recommend secure coding practices, data encryption, and user authentication mechanisms specific to mobile environments.
 
-17. **Question: How would you assess the threat landscape for an e-commerce platform? What specific threats would you consider?**
+## 17. E-commerce platform
+
+How would you assess the threat landscape for an e-commerce platform? What specific threats would you consider?
 
    **Context**: E-commerce platforms handle sensitive transactions and customer data.
 
@@ -207,7 +236,9 @@ What is the difference between threat modeling and risk assessment? How do you i
      - **Denial of Service (DoS)**: Attacks that disrupt availability during peak shopping times.
    - **Mitigation Strategies**: Suggest implementing strong authentication, data encryption, and transaction monitoring.
 
-18. **Question: How would you incorporate threat modeling into a DevOps pipeline?**
+## 18. DevOps pipeline
+
+How would you incorporate threat modeling into a DevOps pipeline?
 
    **Context**: As DevOps practices gain traction, integrating security into the pipeline is critical.
 
@@ -217,7 +248,9 @@ What is the difference between threat modeling and risk assessment? How do you i
    - **Collaboration**: Foster collaboration between security, development, and operations teams to ensure everyone understands security risks.
    - **Continuous Monitoring**: Incorporate continuous monitoring and feedback loops to adapt threat models based on production behavior.
 
-19. **Question: What metrics would you use to measure the effectiveness of threat modeling efforts?**
+## 19. Metrics
+
+What metrics would you use to measure the effectiveness of threat modeling efforts?
 
    **Context**: Measuring effectiveness is key to improving security practices.
 
@@ -227,7 +260,9 @@ What is the difference between threat modeling and risk assessment? How do you i
    - **Stakeholder Engagement**: Assess the level of engagement from development teams in the threat modeling process.
    - **Time to Remediation**: Measure how quickly identified vulnerabilities are addressed following threat modeling exercises.
 
-20. **Question: Can you explain how threat modeling helps in regulatory compliance (e.g., GDPR, PCI DSS)?**
+## 20. Compliance
+
+Can you explain how threat modeling helps in regulatory compliance (e.g., GDPR, PCI DSS)?
 
    **Context**: Understanding compliance is crucial for any security role.
 
@@ -237,7 +272,9 @@ What is the difference between threat modeling and risk assessment? How do you i
    - **Control Implementation**: Discuss how threat modeling can guide the implementation of required controls to meet regulatory standards.
    - **Ongoing Assessment**: Emphasize the need for continuous threat assessment to remain compliant as regulations evolve.
 
-21. **Question: How would you prioritize security controls based on the results of a threat modeling exercise?**
+## 21. Prioritization
+
+How would you prioritize security controls based on the results of a threat modeling exercise?
 
    **Context**: Prioritization is key in security resource allocation.
 
@@ -247,7 +284,9 @@ What is the difference between threat modeling and risk assessment? How do you i
    - **Resource Availability**: Factor in the available resources (budget, personnel) for implementing security measures.
    - **Regulatory Requirements**: Take into account any compliance obligations that may necessitate prioritizing certain controls.
 
-22. **Question: Describe how you would conduct a threat modeling workshop with stakeholders. What would be your agenda?**
+## 22. Collaboration
+
+Describe how you would conduct a threat modeling workshop with stakeholders. What would be your agenda?
 
    **Context**: Collaborative workshops are effective for engaging stakeholders in threat modeling.
 
@@ -261,7 +300,9 @@ What is the difference between threat modeling and risk assessment? How do you i
    - **Facilitation Techniques**: Discuss how to facilitate discussions to ensure participation from all stakeholders.
    - **Follow-Up**: Emphasize the importance of documenting the outcomes and following up on action items.
 
-23. **Question: How do you handle threat modeling in legacy systems that are difficult to assess?**
+## 23. Legacy systems
+
+How do you handle threat modeling in legacy systems that are difficult to assess?
 
    **Context**: Legacy systems often pose unique challenges for security assessments.
 
@@ -271,7 +312,9 @@ What is the difference between threat modeling and risk assessment? How do you i
    - **Risk-Based Approach**: Focus on high-impact areas, prioritizing critical components and data flows for assessment.
    - **Incremental Improvements**: Recommend gradual security improvements rather than complete overhauls, considering the limitations of legacy systems.
 
-24. **Question: What tools and methodologies do you recommend for threat modeling, and why?**
+## 24. Tools and methodologies
+
+What tools and methodologies do you recommend for threat modeling, and why?
 
    **Context**: Familiarity with tools demonstrates practical knowledge in threat modeling.
 
@@ -286,7 +329,9 @@ What is the difference between threat modeling and risk assessment? How do you i
      - **OCTAVE**: For organizational threat assessments.
    - **Selection Criteria**: Highlight criteria for selecting tools/methodologies, such as ease of use, team familiarity, and integration capabilities.
 
-25. **Question: How would you address emerging threats in threat modeling?**
+## 25. Emerging threats
+
+How would you address emerging threats in threat modeling?
 
    **Context**: The threat landscape is constantly evolving, requiring adaptive approaches.
 
