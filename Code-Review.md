@@ -1,4 +1,4 @@
-## Example 01: API and Database Operations
+## API and Database Operations
 
 Here’s a Python code example with several security vulnerabilities and issues. Let’s dive in:
 
@@ -88,7 +88,7 @@ Here are the key security issues in this code:
    - The code uses `Fernet.generate_key()` to create a session ID, which is not intended as a session identifier and is not appropriate for secure session management.
    - **Solution**: Use a secure, randomly generated identifier with sufficient entropy. Consider using an established library for session management.
 
-## Example 02: A web application that handles user data
+## A web application that handles user data
 
 Here’s another example Python script, this time focusing on a web application that handles user data. This code includes various security flaws, particularly around input handling, authorization, and session management.
 
@@ -197,8 +197,257 @@ Here are the main security vulnerabilities in this example:
    - The `delete_user` function does not check if the requester is an admin, allowing any user to delete accounts.
    - **Solution**: Implement strict access control checks to ensure only authorized users can perform sensitive actions like account deletion.
 
-## Example 03
-## Example 04
+## API that interacts with a file system and executes shell commands
+
+Here’s another example Python script, this time simulating an API that interacts with a file system and executes shell commands. This example includes various security vulnerabilities related to file handling, command injection, and error handling.
+
+```python
+import os
+from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+
+@app.route('/list_files', methods=['GET'])
+def list_files():
+    directory = request.args.get('directory', '/tmp')
+   
+    # Directory traversal vulnerability
+    if not os.path.isdir(directory):
+        return jsonify({'error': 'Directory not found'}), 404
+
+    files = os.listdir(directory)
+    return jsonify({'files': files})
+
+@app.route('/view_file', methods=['GET'])
+def view_file():
+    filename = request.args.get('filename')
+   
+    # No file validation, allowing path traversal and file exposure
+    if not filename:
+        return jsonify({'error': 'Filename is required'}), 400
+   
+    try:
+        with open(filename, 'r') as file:
+            content = file.read()
+    except FileNotFoundError:
+        return jsonify({'error': 'File not found'}), 404
+
+    return jsonify({'content': content})
+
+@app.route('/execute', methods=['POST'])
+def execute():
+    command = request.form.get('command')
+   
+    # Command injection vulnerability
+    if not command:
+        return jsonify({'error': 'Command is required'}), 400
+   
+    output = os.popen(command).read()
+    return jsonify({'output': output})
+
+@app.route('/upload', methods=['POST'])
+def upload():
+    file = request.files['file']
+    upload_dir = '/var/www/uploads/'
+   
+    # Insecure file upload, allowing arbitrary file uploads
+    file.save(os.path.join(upload_dir, file.filename))
+    return jsonify({'status': 'File uploaded successfully'})
+
+@app.route('/delete_file', methods=['POST'])
+def delete_file():
+    filename = request.form.get('filename')
+   
+    # Unsafe file deletion, with no validation
+    if not filename:
+        return jsonify({'error': 'Filename is required'}), 400
+
+    os.remove(filename)
+    return jsonify({'status': 'File deleted successfully'})
+
+if __name__ == '__main__':
+    app.run(debug=True)
+```
+
+### Code Review Analysis
+Here are the key security issues identified in this code:
+
+1. **Directory Traversal Vulnerability** (`list_files` function):
+   - The code allows arbitrary directory listing without restricting to a safe, predefined directory. This can lead to directory traversal attacks.
+   - **Solution**: Validate the `directory` input, allowing only trusted directories or using a hardcoded path. Avoid using user input directly for filesystem operations.
+
+2. **Path Traversal Vulnerability** (`view_file` function):
+   - The `filename` parameter is used directly to open a file, allowing attackers to access sensitive files through path traversal.
+   - **Solution**: Sanitize the `filename` input by checking for dangerous characters like `..` and `/`. You could also restrict file access to a specific directory and validate filenames against it.
+
+3. **Command Injection Vulnerability** (`execute` function):
+   - The code directly passes user input to `os.popen()`, which can be exploited to run arbitrary commands on the server.
+   - **Solution**: Avoid using `os.popen()` with user input. Use libraries like `subprocess` with `subprocess.run()` and carefully validate input if external commands are required.
+
+4. **Insecure File Upload** (`upload` function):
+   - Files are uploaded without any validation, potentially allowing malicious files (e.g., scripts) to be uploaded and executed.
+   - **Solution**: Validate the file type and extension, and consider implementing a quarantine or scanning process. You should also restrict uploaded files to non-executable directories.
+
+5. **Unsafe File Deletion** (`delete_file` function):
+   - The code takes user input to delete a file without validating the path, which can lead to deletion of unintended or critical files.
+   - **Solution**: Restrict file deletion to a specific directory and validate the `filename` input to ensure it is a permitted file. Also, consider logging deletion attempts.
+
+6. **No Input Validation or Sanitization**:
+   - Across various endpoints, user input is not validated or sanitized, which introduces multiple attack vectors.
+   - **Solution**: Ensure that all inputs are validated and sanitized according to their expected format. Avoid allowing arbitrary strings for file paths or commands.
+
+7. **Exposure of Sensitive Information** (`view_file` function):
+   - The application can potentially expose sensitive files or information through the `view_file` endpoint.
+   - **Solution**: Restrict access to non-sensitive files only and validate filenames.
+
+8. **Use of `os.popen()` for Command Execution**:
+   - In addition to command injection, using `os.popen()` is generally unsafe for command execution in web applications.
+   - **Solution**: If external commands must be executed, use `subprocess.run()` with argument lists to avoid shell injection risks.
+
+## User management system with a simple REST API
+
+Here’s another example Python script, this time involving a user management system with a simple REST API that allows users to register, log in, and update their profiles. This example includes vulnerabilities related to authentication, authorization, and data exposure.
+
+```python
+import jwt
+import hashlib
+from flask import Flask, request, jsonify
+import sqlite3
+
+app = Flask(__name__)
+SECRET_KEY = 'verysecretkey'
+
+def init_db():
+    conn = sqlite3.connect('users.db')
+    cursor = conn.cursor()
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT UNIQUE,
+            password TEXT,
+            email TEXT
+        )
+    ''')
+    conn.commit()
+    conn.close()
+
+@app.route('/register', methods=['POST'])
+def register():
+    username = request.json.get('username')
+    password = request.json.get('password')
+    email = request.json.get('email')
+   
+    # Using SHA1, which is weak for password hashing
+    hashed_password = hashlib.sha1(password.encode()).hexdigest()
+
+    conn = sqlite3.connect('users.db')
+    cursor = conn.cursor()
+   
+    # No email validation or password strength checking
+    cursor.execute("INSERT INTO users (username, password, email) VALUES (?, ?, ?)",
+                   (username, hashed_password, email))
+    conn.commit()
+    conn.close()
+   
+    return jsonify({'status': 'User registered successfully'})
+
+@app.route('/login', methods=['POST'])
+def login():
+    username = request.json.get('username')
+    password = request.json.get('password')
+
+    hashed_password = hashlib.sha1(password.encode()).hexdigest()
+
+    conn = sqlite3.connect('users.db')
+    cursor = conn.cursor()
+   
+    # Authentication bypass potential if SHA1 collisions occur
+    cursor.execute("SELECT * FROM users WHERE username = ? AND password = ?",
+                   (username, hashed_password))
+    user = cursor.fetchone()
+    conn.close()
+
+    if user:
+        # No expiration or secure claims in JWT
+        token = jwt.encode({'username': username}, SECRET_KEY, algorithm='HS256')
+        return jsonify({'token': token})
+    else:
+        return jsonify({'error': 'Invalid credentials'}), 401
+
+@app.route('/update_profile', methods=['POST'])
+def update_profile():
+    token = request.headers.get('Authorization')
+   
+    # No proper token verification or expiration check
+    if not token:
+        return jsonify({'error': 'Token is required'}), 401
+   
+    decoded_token = jwt.decode(token, SECRET_KEY, algorithms=['HS256'])
+    username = decoded_token['username']
+
+    email = request.json.get('email')
+
+    conn = sqlite3.connect('users.db')
+    cursor = conn.cursor()
+   
+    # Lack of role-based access control and email validation
+    cursor.execute("UPDATE users SET email = ? WHERE username = ?", (email, username))
+    conn.commit()
+    conn.close()
+   
+    return jsonify({'status': 'Profile updated successfully'})
+
+@app.route('/list_users', methods=['GET'])
+def list_users():
+    # No authentication or authorization for listing users
+    conn = sqlite3.connect('users.db')
+    cursor = conn.cursor()
+    cursor.execute("SELECT username, email FROM users")
+    users = cursor.fetchall()
+    conn.close()
+   
+    return jsonify({'users': users})
+
+if __name__ == '__main__':
+    init_db()
+    app.run(debug=True)
+```
+
+### Code Review Analysis
+Here are the main security vulnerabilities identified in this code:
+
+1. **Weak Password Hashing Algorithm** (`register` and `login` functions):
+   - SHA-1 is used for hashing passwords, which is insecure and susceptible to collisions.
+   - **Solution**: Use a strong password hashing algorithm, like bcrypt, Argon2, or PBKDF2, which is more secure and designed for storing passwords.
+
+2. **No Password Strength Validation** (`register` function):
+   - The code does not enforce any password strength requirements, allowing weak passwords.
+   - **Solution**: Implement password strength validation, such as requiring a minimum length, and a mix of uppercase, lowercase, numbers, and special characters.
+
+3. **Insecure JWT Usage** (`login` function):
+   - JWTs are generated without expiration (`exp`) or other standard claims (like `iat`, `nbf`), which makes them easy to abuse.
+   - **Solution**: Add expiration and other claims to the JWT, and consider using a stronger algorithm (e.g., RS256) with a private key for signing.
+
+4. **Lack of Secure Token Validation** (`update_profile` function):
+   - The code doesn’t verify that the JWT token is unexpired and valid. Additionally, there’s no check to ensure the token hasn’t been revoked.
+   - **Solution**: Ensure tokens have expiration claims, validate the claims on each request, and consider implementing a token revocation mechanism.
+
+5. **No Role-Based Access Control (RBAC)** (`update_profile` and `list_users` functions):
+   - There’s no check for user roles or permissions when updating profiles or listing users, potentially exposing user data to unauthorized access.
+   - **Solution**: Implement RBAC to enforce user roles and permissions, ensuring only authorized users can perform specific actions.
+
+6. **Insecure Data Exposure** (`list_users` function):
+   - The `list_users` endpoint allows anyone to list user data without any authentication or authorization.
+   - **Solution**: Restrict access to sensitive endpoints by implementing proper authentication and authorization checks.
+
+7. **Lack of Email Validation** (`register` and `update_profile` functions):
+   - The email field is not validated, allowing invalid email addresses to be registered or updated.
+   - **Solution**: Add email format validation to ensure that only valid email addresses are accepted.
+
+8. **Potential SQL Injection Risk**:
+   - Although parameterized queries are used, it’s essential to maintain this practice and avoid direct concatenation in future updates.
+   - **Solution**: Continue to use parameterized queries consistently to avoid SQL injection risks.
+
 ## Example 05
 ## Example 06
 ## Example 07
